@@ -42,14 +42,14 @@ jobs:
           cd mc/utopian-server/world
           git clone --depth 1 --branch world https://github.com/Deep-sea-lab/DeepUtopian-Actionserver.git .
 
-      - name: Start playit tunnel
-        env:
-          PLAYIT_SECRET: ${{ secrets.PLAYIT_SECRET }}
+      - name: Start ChmlFrp tunnel
         run: |
           cd mc/utopian-server
-          curl -sL https://playit.gg/download/linux -o playit
-          chmod +x playit
-          ./playit --secret $PLAYIT_SECRET &
+          wget -q https://github.com/Deep-sea-lab/DeepUtopian-Actionserver/releases/download/server-files/frpc.zip
+          unzip -q frpc.zip
+          cd frpc
+          chmod +x frpc
+          ./frpc &
           sleep 5
           echo "Tunnel started"
 
